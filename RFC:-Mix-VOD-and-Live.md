@@ -4,9 +4,9 @@
 
 ## Implementation Design
 
-![](https://github.com/Eyevinn/channel-engine/blob/feature/63/mix-live/rfc/channel_engine_vod_with_live.png)
-
 The intention is to keep the current VOD2Live session and playhead as it is to limit the risk of regressions. This means that modifications to the current `engine/session` class to be kept to the minimum. In a future refactoring this might need to be evaluated. To achieve this we will add a `Stream Switcher` between the video player and current VOD2Live session. By default this switcher will only pass through the media playlist request to the VOD2Live session and everything is as is. The switcher will on a regular basis poll a `stream switch manager` which is similar to the `asset manager` a module that contains site specific business logic. The switch manager returns a schedule in JSON that contains:
+
+![](https://github.com/Eyevinn/channel-engine/blob/feature/63/mix-live/rfc/channel_engine_vod_with_live.png)
 
 ```
 [ { start: <unixTs>, estEnd: <unixTs>, type: "vod2live" },
