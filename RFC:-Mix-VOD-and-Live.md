@@ -14,3 +14,5 @@ The intention is to keep the current VOD2Live session and playhead as it is to l
 ```
 
 The Stream Switcher acts upon this schedule and if the event type is `vod2live` it will fetch current manifest from the VOD2Live session, and if the type is `live` it will fetch the current manifest from a new component that handles live sessions. Similar to VOD2Live session it has an internal playhead that similar to a video player increments the media sequences on a given interval. Different to the VOD2Live session handler this one only needs to fetch the live HLS from the live source and only rewrite the media sequence counters. The stream switcher will provide the current media sequence offset in order for the Live Session handler to do the manifest rewrite.
+
+Development of this feature is active in branch `feature/63/mix-live`
