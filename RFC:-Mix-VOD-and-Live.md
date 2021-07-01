@@ -65,8 +65,3 @@ live_seg14.ts
 #EXTINF:4,
 live_seg15.ts
 ```
-
-### Playing a GAP During Live Session
-While the Live Session is actively pushing content from the live stream, the VOD2Live Session is to play gap content for that entire duration.
-The channel will loop, but the gaps might not always need to be there in the AssetMgr vod-list, they are only dependent on Live session occurrences.
-To avoid having to remove GAP-VODs from the AssetMgr after the GAP-VOD has served its purpose, we might instead use a function similar to `_insertSlate(currentVod)` as it can insert a slateVod independently from the AssetMgr vod-list at any time. Although, more details need to be planned.
