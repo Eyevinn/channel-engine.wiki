@@ -20,15 +20,19 @@ When a release candidate is to be pushed and created this procedure is followed.
 ```
 git checkout v3-release-candidate
 ```
-2. Manually run unit tests to ensure it works
+2. Build the engine
+```
+npm run build
+```
+3. Manually run unit tests to ensure it works
 ```
 npm test
 ```
-3. Publish the release with the rc tag set
+4. Publish the release with the rc tag set
 ```
 npm publish --tag rc
 ```
-4. Update package.json and increment the `rc.N` with N+1
+5. Update package.json and increment the `rc.N` with N+1
 6. Commit the change and push to origin
 ```
 git add package.json
